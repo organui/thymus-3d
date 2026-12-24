@@ -1,9 +1,10 @@
 import { mkdir } from 'node:fs/promises'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { BufferGeometry, Float32BufferAttribute, Color } from 'three'
 import inputs from './model-inputs.json'
 import { structures } from '../src/anatomy'
 import { fetchPinned, sha } from './pinned'
+import { compress, modelIO } from './compress-model'
 
 // BodyParts3D 3.0 STLs for the thymus, great vessels and trachea (several times
 // denser than the 4.3 meshes), and 4.3 OBJs for the heart walls and pulmonary
@@ -232,7 +233,7 @@ for (const { structure, positions, indices } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/thymus.glb', runtime)
 const manifest = {
   dataset: 'BodyParts3D / Anatomography',

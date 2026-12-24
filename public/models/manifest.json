@@ -91,8 +91,8 @@
   },
   "runtime": {
     "file": "thymus.glb",
-    "bytes": 4228216,
-    "sha256": "77e05228d365e284f4772c29328d928324808131aa2b6772f43d24978137ebb7"
+    "bytes": 774340,
+    "sha256": "14e6095e3cc5bc336eafc724f00fffd731bafb906e69d23f93097564d3c7c4fd"
   },
   "structures": [
     {
